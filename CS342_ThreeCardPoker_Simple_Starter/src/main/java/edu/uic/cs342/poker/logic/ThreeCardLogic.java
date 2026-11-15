@@ -109,6 +109,25 @@ public class ThreeCardLogic {
         return sortedValuesDescending(dealerHand).get(0) >= DEALER_QUALIFY_VALUE;
     }
 
+    /**
+     * Basic strategy hint: Play with Queen-6-4 or better, otherwise Fold.
+     * Any hand that is a Pair or better is always a Play. High-card hands are compared card by card
+     * against Q-6-4. Based only on the player's own hand, since the dealer's cards are hidden.
+     */
+    public static boolean isBestPlay(ArrayList<Card> hand) {
+        if (evalHand(hand) != HIGH_CARD) {
+            return true;
+        }
+        int[] values = tieBreakValues(hand);          // high to low, e.g. [12, 6, 4]
+        int[] threshold = {12, 6, 4};                 // Queen-6-4
+        for (int i = 0; i < threshold.length; i++) {
+            if (values[i] != threshold[i]) {
+                return values[i] > threshold[i];
+            }
+        }
+        return true;                                  // exactly Queen-6-4
+    }
+
     /** Human-readable name for an evalHand code, e.g. "Straight Flush". */
     public static String handName(int handCode) {
         return switch (handCode) {

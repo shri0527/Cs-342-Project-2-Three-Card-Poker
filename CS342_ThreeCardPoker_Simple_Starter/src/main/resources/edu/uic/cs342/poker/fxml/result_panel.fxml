@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.uic.cs342.poker.controller.ResultPanelController"
+      spacing="10" alignment="TOP_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+    <padding><Insets top="4" right="6" bottom="4" left="6"/></padding>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="nameLabel" text="Player" styleClass="player-name"/>
+        <Label fx:id="badgeLabel" styleClass="badge"/>
+    </HBox>
+
+    <HBox spacing="14" alignment="CENTER_LEFT">
+        <HBox fx:id="cardBox" spacing="10" alignment="CENTER_LEFT"/>
+        <Label fx:id="handTypeLabel" styleClass="hand-type, hand-chip"/>
+    </HBox>
+
+    <VBox styleClass="bet-box" spacing="4">
+        <GridPane hgap="18" vgap="4">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Ante and Play" styleClass="field-caption" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label fx:id="anteAndPlayLabel" styleClass="result-value" wrapText="true"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Pair Plus" styleClass="field-caption" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="pairPlusLabel" styleClass="result-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="This round" styleClass="field-caption" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="roundNetLabel" styleClass="result-value, result-strong"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Total winnings" styleClass="field-caption" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label fx:id="totalLabel" styleClass="result-value, result-strong"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <Label fx:id="summaryLabel" styleClass="summary-text" wrapText="true"/>
+</VBox>

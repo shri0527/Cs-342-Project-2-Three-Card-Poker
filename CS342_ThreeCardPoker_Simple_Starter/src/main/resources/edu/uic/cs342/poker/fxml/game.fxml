@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import edu.uic.cs342.poker.ui.HeaderBar?>
+<?import edu.uic.cs342.poker.ui.PhaseTracker?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="edu.uic.cs342.poker.controller.GameController"
+           styleClass="screen">
+
+    <BorderPane fx:id="mainContent">
+        <padding><Insets top="12" right="28" bottom="20" left="28"/></padding>
+
+        <top>
+            <VBox spacing="6">
+                <HeaderBar fx:id="header"/>
+                <Label fx:id="statusLabel" styleClass="status-message" wrapText="true" maxWidth="Infinity"
+                       minHeight="48"/>
+            </VBox>
+        </top>
+
+        <center>
+            <VBox styleClass="panel" spacing="8">
+                <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>
+
+                <PhaseTracker fx:id="tracker"/>
+
+                <BorderPane VBox.vgrow="ALWAYS">
+                    <left>
+                        <Region prefWidth="200" minWidth="200"/>
+                    </left>
+                    <center>
+                        <VBox alignment="CENTER" spacing="6">
+                            <HBox fx:id="dealerCards" alignment="CENTER" spacing="14"/>
+                            <Label fx:id="dealerTitle" text="Dealer's Hand" styleClass="section-title"/>
+                        </VBox>
+                    </center>
+                    <right>
+                        <VBox alignment="CENTER" spacing="8" prefWidth="200" minWidth="200">
+                            <StackPane fx:id="deckPile" focusTraversable="false"/>
+                            <Button fx:id="actionButton" text="Deal" styleClass="pill-button, action-button"
+                                    onAction="#handleAction"/>
+                            <Label fx:id="totalWagersLabel" styleClass="pill"/>
+                        </VBox>
+                    </right>
+                </BorderPane>
+
+                <Separator/>
+
+                <HBox spacing="14" VBox.vgrow="ALWAYS">
+                    <fx:include fx:id="player0" source="player_panel.fxml"/>
+                    <Separator orientation="VERTICAL"/>
+                    <fx:include fx:id="player1" source="player_panel.fxml"/>
+                </HBox>
+            </VBox>
+        </center>
+    </BorderPane>
+
+    <!-- Shown over the game when a wager is invalid. Hidden until needed. -->
+    <StackPane fx:id="errorOverlay" visible="false" styleClass="modal-backdrop">
+        <VBox styleClass="modal-card" alignment="CENTER" spacing="14" maxWidth="520" maxHeight="360">
+            <Label text="&#x26A0;" styleClass="modal-icon"/>
+            <Label text="Invalid Wager" styleClass="modal-title"/>
+            <Label fx:id="errorMessage" styleClass="modal-text" wrapText="true"/>
+            <Button fx:id="errorContinueButton" text="Continue" styleClass="pill-button, modal-button"
+                    defaultButton="true" onAction="#handleErrorContinue"/>
+        </VBox>
+    </StackPane>
+</StackPane>

@@ -236,4 +236,42 @@ class ThreeCardLogicTest {
         assertEquals("Straight Flush", ThreeCardLogic.handName(ThreeCardLogic.STRAIGHT_FLUSH));
         assertEquals("High Card", ThreeCardLogic.handName(ThreeCardLogic.HIGH_CARD));
     }
+
+    // ---------------- isBestPlay ----------------
+
+    @Test
+    void bestPlay_queenSixFourPlays() {
+        assertTrue(ThreeCardLogic.isBestPlay(hand("QC", "6H", "4S")));
+    }
+
+    @Test
+    void bestPlay_queenSixThreeFolds() {
+        assertFalse(ThreeCardLogic.isBestPlay(hand("QC", "6H", "3S")));
+    }
+
+    @Test
+    void bestPlay_queenSevenTwoPlays() {
+        // Second card beats the 6, so it is better than Q-6-4.
+        assertTrue(ThreeCardLogic.isBestPlay(hand("QC", "7H", "2S")));
+    }
+
+    @Test
+    void bestPlay_kingHighAlwaysPlays() {
+        assertTrue(ThreeCardLogic.isBestPlay(hand("KC", "3H", "2S")));
+    }
+
+    @Test
+    void bestPlay_jackHighFolds() {
+        assertFalse(ThreeCardLogic.isBestPlay(hand("JC", "9H", "4S")));
+    }
+
+    @Test
+    void bestPlay_lowPairPlays() {
+        assertTrue(ThreeCardLogic.isBestPlay(hand("2C", "2H", "5S")));
+    }
+
+    @Test
+    void bestPlay_lowStraightPlays() {
+        assertTrue(ThreeCardLogic.isBestPlay(hand("AC", "2H", "3S")));
+    }
 }
